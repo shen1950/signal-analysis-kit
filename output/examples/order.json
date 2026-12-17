@@ -1,0 +1,137 @@
+{
+  "status": "ok",
+  "tool": "signal-analysis-kit",
+  "version": "1.0.0",
+  "subcommand": "order",
+  "inputs": {
+    "input_file": "_scratch/2026-12-18/ramp.csv",
+    "csv_format": "wide",
+    "n_rows": 8000,
+    "channels": [
+      "signal"
+    ],
+    "fs_hz": 1999.9999999999982,
+    "fs_inferred_hz": 1999.9999999999982,
+    "n_samples_per_channel": {
+      "signal": 8000
+    },
+    "time_col": "time",
+    "signal_col": "signal",
+    "channel_col": null,
+    "amplitude_unit": "input_unit",
+    "speed": {
+      "mode": "ramp",
+      "rpm_start": 1200.0,
+      "rpm_end": 1800.0
+    },
+    "max_order": 5,
+    "samples_per_rev": 64,
+    "pole_pairs": 2,
+    "window_type": "hann",
+    "top_k": 5
+  },
+  "units": {
+    "order": "cycles/rev (轴次)",
+    "electrical_order": "cycles/rev (相对电频率)",
+    "amplitude": "input_unit",
+    "resolution": "order"
+  },
+  "results": {
+    "channels": [
+      {
+        "channel": "signal",
+        "n_samples": 8000,
+        "total_revolutions": 99.98749999999998,
+        "covered_revolutions_after_resample": 99.984375,
+        "samples_per_rev": 64,
+        "resampled_samples": 6400,
+        "order_resolution_orders": 0.010001562744178778,
+        "max_order_analyzed": 5,
+        "orders": [
+          {
+            "shaft_order": 1,
+            "amplitude": 0.799570370843397,
+            "electrical_order": 0.5
+          },
+          {
+            "shaft_order": 2,
+            "amplitude": 6.3451587938972025e-06,
+            "electrical_order": 1.0
+          },
+          {
+            "shaft_order": 3,
+            "amplitude": 0.39805849353922856,
+            "electrical_order": 1.5
+          },
+          {
+            "shaft_order": 4,
+            "amplitude": 1.1812879017497088e-05,
+            "electrical_order": 2.0
+          },
+          {
+            "shaft_order": 5,
+            "amplitude": 1.792263266411492e-05,
+            "electrical_order": 2.5
+          }
+        ],
+        "dominant_order": 1,
+        "top_order_peaks": [
+          {
+            "amplitude": 0.7995703708435035,
+            "bin_index": 100,
+            "snr": 54125.23709375867,
+            "rank": 1,
+            "order": 0.999980120493057,
+            "electrical_order": 0.4999900602465285
+          },
+          {
+            "amplitude": 0.3980584935393523,
+            "bin_index": 300,
+            "snr": 26945.733766088688,
+            "rank": 2,
+            "order": 2.9999405630733147,
+            "electrical_order": 1.4999702815366573
+          },
+          {
+            "amplitude": 0.0002810773882898314,
+            "bin_index": 1,
+            "snr": 19.026943515718695,
+            "rank": 3,
+            "order": 0.010570173211415927,
+            "electrical_order": 0.005285086605707963
+          },
+          {
+            "amplitude": 2.1660865999925984e-05,
+            "bin_index": 538,
+            "snr": 1.4662868343474407,
+            "rank": 4,
+            "order": 5.382496112731496,
+            "electrical_order": 2.691248056365748
+          },
+          {
+            "amplitude": 2.153243718035763e-05,
+            "bin_index": 505,
+            "snr": 1.4575931151173551,
+            "rank": 5,
+            "order": 5.048584946102168,
+            "electrical_order": 2.524292473051084
+          }
+        ],
+        "window": "hann"
+      }
+    ]
+  },
+  "warnings": [],
+  "assumptions": [
+    "转速曲线由固定值/线性斜坡/转速表线性插值给出，并按梯形积分得到转角相位 theta(t)=∫ rpm(t)/60 dt（单位：转）。",
+    "按等转角间隔（每转 samples-per-rev 点）线性重采样后做阶次谱；整数阶次幅值由加窗 DFT 在精确阶次点估计。",
+    "轴次定义为 f / f_r（f_r = rpm/60）；若给出极对数 p，电频率阶次 = 轴次 / p（相对电频率 f_e = p*f_r）。"
+  ],
+  "limitations": [
+    "转速估计/表精度与插值方式直接影响阶次幅值与相位；转速波动、瞬时滑差未建模时会引入阶次模糊。",
+    "线性插值在 high order 附近有平滑衰减；总转数不足 1 转时分辨率不足 1 阶，不能可靠分辨相邻阶次。",
+    "未做幅值/相位解调；非平稳负载、瞬态冲击或频率突变需结合时频分析。",
+    "本工具为离线数值分析辅助，不替代校准仪器、专业功率质量分析仪、标准试验报告或设备放行结论。",
+    "结果正确性依赖输入数据的采样率、量程、抗混叠滤波与传感器精度；未提供的信息不做假设推断。"
+  ]
+}

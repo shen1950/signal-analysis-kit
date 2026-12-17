@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "tool": "signal-analysis-kit",
+  "version": "1.0.0",
+  "subcommand": "window",
+  "inputs": {
+    "input_file": "_scratch/2026-12-18/harm.csv",
+    "csv_format": "wide",
+    "n_rows": 2000,
+    "channels": [
+      "signal"
+    ],
+    "fs_hz": 999.9999999999991,
+    "fs_inferred_hz": 999.9999999999991,
+    "n_samples_per_channel": {
+      "signal": 2000
+    },
+    "time_col": "time",
+    "signal_col": "signal",
+    "channel_col": null,
+    "amplitude_unit": "input_unit",
+    "window_type": "flat-top",
+    "top_k": 5,
+    "detrend": "mean"
+  },
+  "units": {
+    "frequency": "Hz",
+    "amplitude": "input_unit",
+    "frequency_resolution": "Hz",
+    "enbw": "Hz"
+  },
+  "results": {
+    "channels": [
+      {
+        "channel": "signal",
+        "n_samples": 2000,
+        "window": "flat-top",
+        "window_metrics": {
+          "sum_window": 430.941899999,
+          "coherent_gain": 0.2154709499995,
+          "enbw_bins": 3.772139886723557,
+          "enbw_hz": 1.8860699433617767
+        },
+        "frequency_resolution_hz": 0.49999999999999956,
+        "nyquist_hz": 499.99999999999955,
+        "top_peaks": [
+          {
+            "frequency_hz": 50.00000000023558,
+            "amplitude": 10.000000025464853,
+            "bin_index": 100,
+            "snr": 351293243.5459029,
+            "rank": 1
+          },
+          {
+            "frequency_hz": 149.99999999822887,
+            "amplitude": 0.9999999762608408,
+            "bin_index": 300,
+            "snr": 35129323.43119336,
+            "rank": 2
+          },
+          {
+            "frequency_hz": 249.99999999923025,
+            "amplitude": 0.49999999322096506,
+            "bin_index": 500,
+            "snr": 17564661.894424073,
+            "rank": 3
+          },
+          {
+            "frequency_hz": 53.65321514338092,
+            "amplitude": 1.2249268620132117e-05,
+            "bin_index": 107,
+            "snr": 430.3085293673514,
+            "rank": 4
+          },
+          {
+            "frequency_hz": 46.346929145549964,
+            "amplitude": 1.224482266703645e-05,
+            "bin_index": 93,
+            "snr": 430.1523460393862,
+            "rank": 5
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [],
+  "assumptions": [
+    "使用对称窗（分母 N-1），幅度谱按单边谱 2|X[k]|/sum(w) 归一化（直流与偶数长度奈奎斯特点不乘 2）。",
+    "分析前去除信号均值（等效去直流）。",
+    "峰值位置用相邻三点抛物线插值估计，幅值为所在频点幅值。"
+  ],
+  "limitations": [
+    "幅值精度受栅栏效应（频率未落在频点）与窗主瓣宽度影响；Flat-top 窗幅值最准但主瓣最宽，Hann 适合一般频谱，Blackman 旁瓣最低。",
+    "频率分辨率受记录长度限制（fs/N）；短记录无法区分邻近频率。",
+    "本工具为离线数值分析辅助，不替代校准仪器、专业功率质量分析仪、标准试验报告或设备放行结论。",
+    "结果正确性依赖输入数据的采样率、量程、抗混叠滤波与传感器精度；未提供的信息不做假设推断。"
+  ]
+}

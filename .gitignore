@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+_scratch/
+.wsbaseline.json
+*.zip
+.pytest_cache/

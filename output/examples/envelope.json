@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "tool": "signal-analysis-kit",
+  "version": "1.0.0",
+  "subcommand": "envelope",
+  "inputs": {
+    "input_file": "_scratch/2026-12-18/am.csv",
+    "csv_format": "wide",
+    "n_rows": 5000,
+    "channels": [
+      "signal"
+    ],
+    "fs_hz": 5000.00000000055,
+    "fs_inferred_hz": 5000.00000000055,
+    "n_samples_per_channel": {
+      "signal": 5000
+    },
+    "time_col": "time",
+    "signal_col": "signal",
+    "channel_col": null,
+    "amplitude_unit": "input_unit",
+    "detrend": "linear",
+    "band_hz": null,
+    "edge_trim_frac": 0.02,
+    "window_type": "hann",
+    "top_k": 5
+  },
+  "units": {
+    "envelope_amplitude": "input_unit",
+    "frequency": "Hz",
+    "resolution": "Hz"
+  },
+  "results": {
+    "channels": [
+      {
+        "channel": "signal",
+        "n_samples": 5000,
+        "detrend_applied_before_hilbert": "linear",
+        "band_hz": null,
+        "edge_trim_samples_each_side": 100,
+        "envelope_stats": {
+          "mean": 1.003247706182728,
+          "rms": 1.0634093114570138,
+          "std": 0.35260942093565023,
+          "max": 1.50115463699697,
+          "min": 0.4990118489197294
+        },
+        "envelope_spectrum": {
+          "window": "hann",
+          "detrend": "mean",
+          "frequency_resolution_hz": 1.0416666666667813,
+          "nyquist_hz": 2500.000000000275,
+          "top_peaks": [
+            {
+              "frequency_hz": 30.045554752285526,
+              "amplitude": 0.48723971898523993,
+              "bin_index": 29,
+              "snr": 3243461293.84035,
+              "rank": 1
+            },
+            {
+              "frequency_hz": 999.1985223452756,
+              "amplitude": 0.0005763413519663362,
+              "bin_index": 959,
+              "snr": 3836593.7634059303,
+              "rank": 2
+            },
+            {
+              "frequency_hz": 1498.94950765318,
+              "amplitude": 1.1480986362236279e-07,
+              "bin_index": 1439,
+              "snr": 764.2672267888398,
+              "rank": 3
+            },
+            {
+              "frequency_hz": 1501.05074568701,
+              "amplitude": 1.1470554242455982e-07,
+              "bin_index": 1441,
+              "snr": 763.5727805973313,
+              "rank": 4
+            },
+            {
+              "frequency_hz": 1998.562457289133,
+              "amplitude": 9.35965781439707e-08,
+              "bin_index": 1919,
+              "snr": 623.0544568043907,
+              "rank": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "warnings": [],
+  "assumptions": [
+    "Hilbert 包络由 FFT 构造解析信号取模得到（正频率乘 2、负频率置零）；可选频带在频域做带通。",
+    "Hilbert 变换前按 --detrend=linear 去除均值/线性趋势，避免直流与漂移抬高包络基线。",
+    "包络谱计算前再次去除包络均值并加窗；--edge-trim-frac 指定两端各裁掉的样本比例以减轻边界效应。"
+  ],
+  "limitations": [
+    "FFT 法 Hilbert 变换默认信号周期延拓，记录两端不连续会产生边界振荡（典型影响首尾约 1%~5% 样本），建议结合 --edge-trim-frac 或加窗/延长记录。",
+    "全频带包络会被低频趋势与高频宽带噪声共同影响；已知共振频带时用 --band-hz 限定带通更可靠。",
+    "包络谱峰频率分辨率受记录长度限制；幅值与调制深度关系依赖载波/调制模型，不能替代专门解调分析。",
+    "本工具为离线数值分析辅助，不替代校准仪器、专业功率质量分析仪、标准试验报告或设备放行结论。",
+    "结果正确性依赖输入数据的采样率、量程、抗混叠滤波与传感器精度；未提供的信息不做假设推断。"
+  ]
+}

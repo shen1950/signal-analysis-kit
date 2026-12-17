@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "tool": "signal-analysis-kit",
+  "version": "1.0.0",
+  "subcommand": "filter",
+  "inputs": {
+    "input_file": "_scratch/2026-12-18/harm.csv",
+    "csv_format": "wide",
+    "n_rows": 2000,
+    "channels": [
+      "signal"
+    ],
+    "fs_hz": 999.9999999999991,
+    "fs_inferred_hz": 999.9999999999991,
+    "n_samples_per_channel": {
+      "signal": 2000
+    },
+    "time_col": "time",
+    "signal_col": "signal",
+    "channel_col": null,
+    "amplitude_unit": "input_unit",
+    "method": "butterworth2",
+    "cutoff_hz": 30.0
+  },
+  "units": {
+    "amplitude": "input_unit",
+    "rms": "input_unit",
+    "peak": "input_unit",
+    "energy": "input_unit^2 (平方和，非物理焦耳)",
+    "noise_estimate_rms": "input_unit",
+    "cutoff_hz": "Hz",
+    "rms_change_db": "dB"
+  },
+  "results": {
+    "channels": [
+      {
+        "channel": "signal",
+        "params": {
+          "cutoff_hz": 30.0,
+          "design": "bilinear RBJ biquad, Q = 1/sqrt(2)",
+          "coefficients": {
+            "b0": 0.007820208033497224,
+            "b1": 0.01564041606699445,
+            "b2": 0.007820208033497224,
+            "a1": -1.734725768809275,
+            "a2": 0.7660066009432638
+          }
+        },
+        "before": {
+          "rms": 7.115124735379145,
+          "peak": 9.5,
+          "peak_to_peak": 19.0,
+          "mean": 0.0,
+          "energy": 101250.00000000828,
+          "mean_power": 50.62500000000414
+        },
+        "after": {
+          "rms": 2.379031575913987,
+          "peak": 5.058512364043749,
+          "peak_to_peak": 8.501878162846285,
+          "mean": 0.02029896636223452,
+          "energy": 11319.58247839158,
+          "mean_power": 5.65979123919579
+        },
+        "noise_estimate_rms": 8.747111016688,
+        "energy_removed_ratio": 0.8882016545344134,
+        "rms_change_db": -9.515646236453277,
+        "attenuation_db": 9.515646236453277
+      }
+    ]
+  },
+  "warnings": [],
+  "assumptions": [
+    "采样近似均匀；滤波对整段记录逐点处理。",
+    "移动平均与中值滤波采用居中窗口并在边界用最近样本钳位；偶数窗口移动平均存在 0.5 样本相位不对称。",
+    "一阶低通采用阶跃不变离散化 alpha = 1 - exp(-2*pi*fc/fs)，二阶 Butterworth 采用双线性变换（Q=1/sqrt(2)），初始状态为 0，起始存在瞬态。",
+    "noise_estimate_rms 定义为被去除分量 (x - y) 的 RMS；energy 为采样值平方和（单位^2），非物理能量。"
+  ],
+  "limitations": [
+    "未做零相位滤波，群延迟/相位特性需自行评估；因果滤波的起始瞬态可能影响短记录指标。",
+    "滤波器系数按给定 fs 计算；fs 错误会直接改变截止频率对应关系。",
+    "本工具为离线数值分析辅助，不替代校准仪器、专业功率质量分析仪、标准试验报告或设备放行结论。",
+    "结果正确性依赖输入数据的采样率、量程、抗混叠滤波与传感器精度；未提供的信息不做假设推断。"
+  ]
+}

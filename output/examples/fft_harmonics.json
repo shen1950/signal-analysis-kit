@@ -1,0 +1,122 @@
+{
+  "status": "ok",
+  "tool": "signal-analysis-kit",
+  "version": "1.0.0",
+  "subcommand": "fft-harmonics",
+  "inputs": {
+    "input_file": "_scratch/2026-12-18/harm.csv",
+    "csv_format": "wide",
+    "n_rows": 2000,
+    "channels": [
+      "signal"
+    ],
+    "fs_hz": 999.9999999999991,
+    "fs_inferred_hz": 999.9999999999991,
+    "n_samples_per_channel": {
+      "signal": 2000
+    },
+    "time_col": "time",
+    "signal_col": "signal",
+    "channel_col": null,
+    "amplitude_unit": "input_unit",
+    "f0_hz": null,
+    "max_harmonics": 10,
+    "window_type": "hann"
+  },
+  "units": {
+    "frequency": "Hz",
+    "amplitude": "input_unit",
+    "thd": "%",
+    "resolution": "Hz"
+  },
+  "results": {
+    "channels": [
+      {
+        "channel": "signal",
+        "n_samples": 2000,
+        "window": "hann",
+        "frequency_resolution_hz": 0.49999999999999956,
+        "f0_hz": 50.00000000002612,
+        "f0_source": "auto",
+        "fundamental_amplitude": 9.999999954461392,
+        "dc_component": 0.0,
+        "harmonic_limit_order": 9,
+        "max_harmonic_by_nyquist": 10,
+        "harmonics": [
+          {
+            "order": 1,
+            "frequency_hz": 50.00000000002612,
+            "amplitude": 9.999999954461392,
+            "relative_to_fundamental_pct": null
+          },
+          {
+            "order": 2,
+            "frequency_hz": 100.00000000005224,
+            "amplitude": 5.04386896959017e-07,
+            "relative_to_fundamental_pct": 5.043868992559248e-06
+          },
+          {
+            "order": 3,
+            "frequency_hz": 150.00000000007836,
+            "amplitude": 1.000000100384609,
+            "relative_to_fundamental_pct": 10.000001049384704
+          },
+          {
+            "order": 4,
+            "frequency_hz": 200.00000000010448,
+            "amplitude": 1.1051890589899307e-07,
+            "relative_to_fundamental_pct": 1.1051890640228078e-06
+          },
+          {
+            "order": 5,
+            "frequency_hz": 250.0000000001306,
+            "amplitude": 0.5000000287014409,
+            "relative_to_fundamental_pct": 5.000000309783714
+          },
+          {
+            "order": 6,
+            "frequency_hz": 300.0000000001567,
+            "amplitude": 4.053192892953568e-08,
+            "relative_to_fundamental_pct": 4.053192911411245e-07
+          },
+          {
+            "order": 7,
+            "frequency_hz": 350.0000000001828,
+            "amplitude": 1.6118101873205767e-08,
+            "relative_to_fundamental_pct": 1.611810194660536e-07
+          },
+          {
+            "order": 8,
+            "frequency_hz": 400.00000000020896,
+            "amplitude": 9.679471010051923e-09,
+            "relative_to_fundamental_pct": 9.679471054130887e-08
+          },
+          {
+            "order": 9,
+            "frequency_hz": 450.0000000002351,
+            "amplitude": 7.0888886279661285e-09,
+            "relative_to_fundamental_pct": 7.08888866024794e-08
+          }
+        ],
+        "thd_percent": 11.180340964637853,
+        "thd_definition": "THD = sqrt(sum_{h=2..H} A_h^2) / A_1 * 100%"
+      }
+    ]
+  },
+  "warnings": [
+    "通道 signal：谐波次数受奈奎斯特频率限制，仅评估到第 9 次（450 Hz），更高次谐波超出 fs/2=500 Hz 未评估",
+    "通道 signal：基频由主峰自动识别（抛物线插值，f0≈50 Hz，分辨率 0.5 Hz），存在分辨率级误差"
+  ],
+  "assumptions": [
+    "各次谐波幅值用加窗 DFT 在精确频率 k*f0 处估计（单边幅值 2|X|/sum(w)，分析前去线性趋势）。",
+    "基频 f0 由用户指定，或取去趋势幅度谱中除直流外最高谱峰（抛物线插值）。",
+    "THD 为有限谐波次数 H 内的谐波失真（含幅值而非有效值，比值不变），不含噪声与非整次间谐波。"
+  ],
+  "limitations": [
+    "谐波落在 fs/2 之外会发生混叠，本工具按奈奎斯特上限截断而不做抗混叠还原；更高次谐波未纳入 THD。",
+    "f0 估计误差会降低高次谐波幅值估计精度；非稳态信号、间谐波、直流漂移会影响结果。",
+    "THD 结果依赖谐波次数上限（--max-harmonics），与标准（如 IEEE 519 取 2..50 次）比较时需对齐上限。",
+    "本工具为离线数值分析辅助，不替代校准仪器、专业功率质量分析仪、标准试验报告或设备放行结论。",
+    "结果正确性依赖输入数据的采样率、量程、抗混叠滤波与传感器精度；未提供的信息不做假设推断。"
+  ]
+}
