@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "data": {
+    "name": "signal-analysis-kit",
+    "visibility": "public"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "669cb90a-3b4b-412d-970b-90f119f5f156",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills visibility",
+    "duration_ms": 248,
+    "timestamp": 1797533257
+  }
+}

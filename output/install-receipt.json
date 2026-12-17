@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "installed_dir": "~/.bohrium/skills/signal-analysis-kit",
+  "files": {
+    "SKILL.md": {
+      "sha256_source": "e80f13f3e3fedec3aeb568808af770b1d863ee9fa99cca911ae730dc9e5b05d1",
+      "sha256_installed": "e80f13f3e3fedec3aeb568808af770b1d863ee9fa99cca911ae730dc9e5b05d1",
+      "match": true,
+      "bytes": 12333
+    },
+    "scripts/signal_analyze.py": {
+      "sha256_source": "cde7ad7997298f4bf219498b5d154095041f160331816530fa62e1ab88044545",
+      "sha256_installed": "cde7ad7997298f4bf219498b5d154095041f160331816530fa62e1ab88044545",
+      "match": true,
+      "bytes": 64578
+    },
+    "scripts/dsp_kit.py": {
+      "sha256_source": "f58c5d105f788f2d7fe5c2aa388eff0b833c1b4460248c64608c2fd5fd794ec3",
+      "sha256_installed": "f58c5d105f788f2d7fe5c2aa388eff0b833c1b4460248c64608c2fd5fd794ec3",
+      "match": true,
+      "bytes": 29011
+    },
+    "references/methods.md": {
+      "sha256_source": "697e9e23ad64c3494174ffd79270f62f173664449972958275f4d1f7661d7170",
+      "sha256_installed": "697e9e23ad64c3494174ffd79270f62f173664449972958275f4d1f7661d7170",
+      "match": true,
+      "bytes": 11980
+    }
+  },
+  "all_match": true
+}

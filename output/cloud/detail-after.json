@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "data": {
+    "authMode": null,
+    "canEdit": true,
+    "canTransferOwnership": true,
+    "certified": false,
+    "certifiedAt": null,
+    "certifiedBy": null,
+    "componentBuildError": null,
+    "componentBundleUrl": null,
+    "componentCssUrl": null,
+    "componentManifest": null,
+    "componentStatus": "none",
+    "currentPublishedVersionId": "skillver_Wo5q_BT5xZ8PsV4ZatoTT-zg",
+    "files": [
+      {
+        "name": "SKILL.md",
+        "path": "SKILL.md",
+        "type": "file"
+      },
+      {
+        "children": [
+          {
+            "name": "methods.md",
+            "path": "references/methods.md",
+            "type": "file"
+          }
+        ],
+        "name": "references",
+        "path": "references",
+        "type": "directory"
+      },
+      {
+        "children": [
+          {
+            "name": "dsp_kit.py",
+            "path": "scripts/dsp_kit.py",
+            "type": "file"
+          },
+          {
+            "name": "signal_analyze.py",
+            "path": "scripts/signal_analyze.py",
+            "type": "file"
+          }
+        ],
+        "name": "scripts",
+        "path": "scripts",
+        "type": "directory"
+      }
+    ],
+    "manifest": {
+      "configSchema": [],
+      "description": "通用电气信号分析工具包（纯 Python 标准库）：对 CSV 宽表/长表多通道信号做滤波效果评估、窗函数与幅度谱、FFT 谐波与 THD、Hilbert 包络谱、阶次分析（固定/斜坡/转速表）和电压暂降/暂升/中断检测，输出带参数回显、单位、假设与局限声明的中文报告或 JSON。当用户说“分析这段电压/电流/传感器 CSV”“算一下 THD/谐波”“做包络谱/解调”“阶次跟踪/升速分析”“检测电压暂降/暂升/中断”“对比滤波前后效果”“FFT 幅值谱”时使用；不用于电机专属故障特征频率诊断与诊断报告（用 motor-test-diagnostics），不做电路/控制器设计、实时采集驱动、认证级电能质量仪或替代标准试验，也不处理纯理论问答或非数值数据。",
+      "l0": "通用电气信号分析工具包（纯 Python 标准库）：对 CSV 宽表/长表多通道信号做滤波效果评估、窗函数与幅度谱、FFT 谐波与 THD、Hilbert 包络谱、阶次分析（固定/斜坡/转速表）和电压暂降/暂升/中断检测，输出带参数回显、单位、假设与局限声明的中文报告或 JSON。当用户说“分析这段电压/电流/传感器 CSV”“算一下 THD/谐波”“做包络谱/解调”“阶次跟踪/升速分析”“检测电压暂降/暂升/中断”“对比滤波前后效果”“FFT 幅值谱”时使用；不用于电机专属故障特征频率诊断与诊断报告（用 motor-test-diagnostics），不做电路/控制器设计、实时采集驱动、认证级电能质量仪或替代标准试验，也不处理纯理论问答或非数值数据。",
+      "l1": "通用电气信号分析工具包（纯 Python 标准库）：对 CSV 宽表/长表多通道信号做滤波效果评估、窗函数与幅度谱、FFT 谐波与 THD、Hilbert 包络谱、阶次分析（固定/斜坡/转速表）和电压暂降/暂升/中断检测，输出带参数回显、单位、假设与局限声明的中文报告或 JSON。当用户说“分析这段电压/电流/传感器 CSV”“算一下 THD/谐波”“做包络谱/解调”“阶次跟踪/升速分析”“检测电压暂降/暂升/中断”“对比滤波前后效果”“FFT 幅值谱”时使用；不用于电机专属故障特征频率诊断与诊断报告（用 motor-test-diagnostics），不做电路/控制器设计、实时采集驱动、认证级电能质量仪或替代标准试验，也不处理纯理论问答或非数值数据。",
+      "name": "signal-analysis-kit",
+      "permissions": [],
+      "type": "local",
+      "version": "1.0.0"
+    },
+    "owner": {
+      "displayName": "Reinforcement-Learning",
+      "kind": "user",
+      "userId": "4804434"
+    },
+    "presentation": {
+      "descriptionZh": null,
+      "nameZh": null
+    },
+    "scixVisible": false,
+    "source": "upload",
+    "stableSkillId": 2584,
+    "versioningState": "ready"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "2e3addc8-b80c-44df-81b0-30a07e8ab217",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills detail",
+    "duration_ms": 370,
+    "timestamp": 1797533258
+  }
+}

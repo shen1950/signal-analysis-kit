@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "data": {
+    "conflict": null,
+    "description": "通用电气信号分析工具包（纯 Python 标准库）：对 CSV 宽表/长表多通道信号做滤波效果评估、窗函数与幅度谱、FFT 谐波与 THD、Hilbert 包络谱、阶次分析（固定/斜坡/转速表）和电压暂降/暂升/中断检测，输出带参数回显、单位、假设与局限声明的中文报告或 JSON。当用户说“分析这段电压/电流/传感器 CSV”“算一下 THD/谐波”“做包络谱/解调”“阶次跟踪/升速分析”“检测电压暂降/暂升/中断”“对比滤波前后效果”“FFT 幅值谱”时使用；不用于电机专属故障特征频率诊断与诊断报告（用 motor-test-diagnostics），不做电路/控制器设计、实时采集驱动、认证级电能质量仪或替代标准试验，也不处理纯理论问答或非数值数据。",
+    "expiresAt": "2026-12-17T19:17:22.665Z",
+    "name": "signal-analysis-kit",
+    "source": "upload",
+    "stagingId": "212e6ed2-8459-4f19-a706-a1c2c97a308b",
+    "version": "1.0.0"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "48fb888c-a5b3-482c-8be9-240e95047a49",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills preflight",
+    "duration_ms": 405,
+    "timestamp": 1797533242
+  }
+}

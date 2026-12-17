@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "data": {
+    "draftRevision": 1,
+    "id": 2584,
+    "name": "signal-analysis-kit",
+    "status": "drafted"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "cddea742-805a-4453-b580-6bdb7a60ebbb",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills commit",
+    "duration_ms": 824,
+    "timestamp": 1797533247
+  }
+}

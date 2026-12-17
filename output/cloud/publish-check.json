@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "data": {
+    "check": {
+      "checksum": "ca73aea83d7eb20ccc2bcdfab9d8dbbf08137e14e7315a2fe0d6da8187b2bc79",
+      "checksumAlgorithm": "sha256-v1",
+      "draftRevision": 1,
+      "evidence": {
+        "checkedDraftRevision": 1,
+        "checkedFileCount": 3,
+        "checkedTotalBytes": 117902,
+        "checks": [
+          {
+            "code": "draft_revision",
+            "status": "passed"
+          },
+          {
+            "code": "skill_md",
+            "status": "passed"
+          },
+          {
+            "code": "manifest",
+            "status": "passed"
+          },
+          {
+            "code": "file_integrity",
+            "status": "passed"
+          },
+          {
+            "code": "package",
+            "status": "passed"
+          }
+        ],
+        "checksumAlgorithm": "sha256-v1",
+        "contractVersion": 1,
+        "issues": [],
+        "source": "draft"
+      },
+      "fileCount": 3,
+      "publishable": true,
+      "skillId": 2584,
+      "totalSizeBytes": 117902
+    }
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "09649a01-cf2d-455f-9022-55bdf1ba3769",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills draft publish-check",
+    "duration_ms": 363,
+    "timestamp": 1797533252
+  }
+}
